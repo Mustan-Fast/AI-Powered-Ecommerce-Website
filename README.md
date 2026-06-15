@@ -1,36 +1,180 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# AI-Powered E-Commerce Platform
+
+A modern, AI-enhanced e-commerce application built with Next.js and MongoDB.
+
+## Overview
+
+This is a full-stack e-commerce platform featuring AI-powered search, product recommendations, and seamless checkout experience. Built with Next.js for the frontend and MongoDB for data persistence.
+
+## Features
+
+- 🤖 **AI-Powered Search** - Intelligent product search using embeddings
+- 🛒 **Shopping Cart** - Persistent cart management with context API
+- 💳 **Checkout System** - Streamlined payment processing
+- 📦 **Product Management** - Dynamic product catalog with MongoDB
+- 🔍 **Product Embeddings** - AI-powered product embeddings for better recommendations
+- 📱 **Responsive Design** - Mobile-friendly UI with Tailwind CSS
+
+## Tech Stack
+
+- **Frontend**: Next.js 14, React
+- **Backend**: Next.js API Routes
+- **Database**: MongoDB
+- **Styling**: Tailwind CSS, PostCSS
+- **State Management**: React Context API
+- **Linting**: ESLint
+
+## Project Structure
+
+```
+├── app/                    # Next.js app directory
+│   ├── api/               # API routes
+│   │   ├── aisearch/      # AI-powered search endpoint
+│   │   ├── checkout/      # Checkout processing
+│   │   ├── embeding/      # Product embeddings
+│   │   ├── Products/      # Product data endpoints
+│   │   └── seed/          # Database seeding
+│   ├── layout.js          # Root layout
+│   ├── page.js            # Home page
+│   ├── about/             # About page
+│   ├── cart/              # Shopping cart page
+│   └── checkout/          # Checkout page
+├── components/            # React components
+│   └── Navbar.js          # Navigation bar
+├── context/               # React context
+│   └── CartContext.js     # Cart state management
+├── lib/                   # Utility functions
+│   └── db.js              # Database connection
+├── models/                # MongoDB schemas
+│   ├── Product.js         # Product model
+│   └── checkout.js        # Checkout model
+├── public/                # Static assets
+└── config files           # Next.js, PostCSS, ESLint config
+```
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+ 
+- MongoDB
+- npm or yarn
+
+### Installation
+
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd mongo-ecom
+```
+
+2. Install dependencies:
+```bash
+npm install
+```
+
+3. Set up environment variables:
+Create a `.env.local` file with:
+```env
+MONGODB_URI=your_mongodb_connection_string
+```
+
+4. Seed the database (optional):
+```bash
+curl http://localhost:3000/api/seed
+```
+
+### Running the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Building for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## API Endpoints
 
-To learn more about Next.js, take a look at the following resources:
+### Products
+- `GET /api/Products` - Get all products
+- `GET /api/Products?id={id}` - Get product by ID
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Search
+- `POST /api/aisearch` - AI-powered product search
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Embeddings
+- `POST /api/embeding` - Generate product embeddings
 
-## Deploy on Vercel
+### Checkout
+- `POST /api/checkout` - Process checkout
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Database
+- `GET /api/seed` - Seed database with initial data
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Features Details
+
+### AI Search
+The AI search functionality uses product embeddings to provide intelligent search results based on semantic meaning rather than just keyword matching.
+
+### Cart Management
+Shopping cart state is managed using React Context API, allowing for global state management without prop drilling.
+
+### Responsive Design
+Built with Tailwind CSS for a modern, responsive user interface that works seamlessly across all devices.
+
+## Environment Variables
+
+Create a `.env.local` file in the project root:
+
+```env
+MONGODB_URI=<your-mongodb-connection-string>
+```
+
+## Development
+
+### Code Quality
+- ESLint configuration for code consistency
+- Next.js best practices
+- Modern JavaScript (ES6+)
+
+### Linting
+```bash
+npm run lint
+```
+
+## Deployment
+
+This project can be deployed on Vercel or any Node.js hosting platform.
+
+### Vercel Deployment
+
+1. Push your code to a Git repository
+2. Import the project on [Vercel](https://vercel.com)
+3. Set environment variables
+4. Deploy
+
+## Contributing
+
+1. Create a feature branch
+2. Make your changes
+3. Commit with clear messages
+4. Push to your branch
+5. Create a Pull Request
+
+## License
+
+This project is licensed under the MIT License.
+
+## Support
+
+For issues and questions, please open an issue in the repository.
+
+---
+
+**Built with ❤️ using Next.js and MongoDB**
